@@ -10,24 +10,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        tactical: {
-          bg: "#090D16",
-          surface: "#0F1623",
-          panel: "#141D2E",
-          border: "#1E293B",
+        pg: {
+          bg: "var(--pg-bg)",
+          surface: "var(--pg-surface)",
+          panel: "var(--pg-panel)",
+          elevated: "var(--pg-elevated)",
+          border: "var(--pg-border)",
+          text: "var(--pg-text)",
+          muted: "var(--pg-muted)",
+          accent: "#7C3AED",
+          "accent-soft": "#8B5CF6",
+          blue: "#3B82F6",
+          cyan: "#06B6D4",
           emerald: "#10B981",
           amber: "#F59E0B",
           crimson: "#EF4444",
-          cyan: "#06B6D4",
-          blue: "#3B82F6",
         },
       },
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
-      },
-      animation: {
-        "pulse-slow": "pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
       },
     },
   },

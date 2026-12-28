@@ -1,12 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: false,
-  experimental: {
-    serverComponentsExternalPackages: ['@prisma/client', 'prisma'],
-    outputFileTracingIncludes: {
-      '/api/**/*': ['./prisma/template.sqlite'],
-      '/*': ['./prisma/template.sqlite'],
-    },
+  reactStrictMode: true,
+  async rewrites() {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+    return [
+      {
+        source: "/backend-api/:path*",
+        destination: `${apiUrl}/:path*`,
+      },
+    ];
   },
 };
 

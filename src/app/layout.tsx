@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import "leaflet/dist/leaflet.css";
 import "./globals.css";
+import { AuthProvider } from "@/lib/auth-context";
 
 export const metadata: Metadata = {
-  title: "AEGIS-FLOW | Autonomous Emergency Supply Chain & Relief Command",
-  description:
-    "Multi-agent autonomous emergency relief logistics, dynamic hazard avoidance, and tactical supply chain coordination platform.",
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
+  title: "PrivacyGuard — Enterprise Data Privacy, Governance & Compliance",
+  description: "Know Your Data. Control Your Privacy. Prove Your Compliance.",
 };
 
 export default function RootLayout({
@@ -22,8 +14,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="font-sans antialiased bg-[#090D16] text-slate-100 selection:bg-cyan-500/30">
-        {children}
+      <body className="font-sans antialiased">
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );

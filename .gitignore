@@ -14,9 +14,17 @@ build/
 .env.*.local
 
 # SQLite local database
+*.db
+*.db-*
 prisma/dev.db
 prisma/dev.db-journal
 prisma/*.db
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 
 # TypeScript / Debug
 tsconfig.tsbuildinfo
